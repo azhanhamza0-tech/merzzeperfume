@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merze Perfume | Dark Luxury Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;700&family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #C5A021;
+            --gold-light: #E5C767;
+            --dark-bg: #050505;
+        }
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--dark-bg);
+            color: #eeeeee;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .cinzel { font-family: 'Cinzel', serif; }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(197, 160, 33, 0.1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(197, 160, 33, 0.05) 0, transparent 50%);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 33, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .filter-btn.active {
+            background: var(--gold);
+            color: black;
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(197, 160, 33, 0.4);
+        }
+        #mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+        #loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+        .video-container iframe {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-mesh">
+
+    <!-- Loading Screen -->
+    <div id="loading-overlay">
+        <div class="animate-pulse text-center">
+            <h2 class="cinzel text-3xl gold-gradient tracking-[0.3em]">MERZE</h2>
+            <div class="w-16 h-0.5 bg-gold mt-2 mx-auto"></div>
+        </div>
+    </div>
+
+    <!-- Side Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl p-10 flex flex-col justify-between">
+        <div>
+            <div class="flex justify-between items-center mb-20">
+                <span class="cinzel text-2xl gold-gradient">MERZE</span>
+                <button onclick="toggleMenu()" class="text-white hover:text-gold transition-colors">
+                    <i data-lucide="x" class="w-10 h-10"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-8 text-3xl font-bold">
+                <a href="#home" onclick="toggleMenu()" class="hover:text-gold transition-colors" data-i18n="nav-home">سەرەتا</a>
+                <a href="#shop" onclick="toggleMenu()" class="hover:text-gold transition-colors" data-i18n="nav-shop">بۆنەکان</a>
+                <a href="#about" onclick="toggleMenu()" class="hover:text-gold transition-colors" data-i18n="nav-about">دەربارە</a>
+            </nav>
+        </div>
+        <div class="border-t border-white/10 pt-10">
+            <div class="flex gap-6 justify-center">
+                <a href="#" class="text-white/50 hover:text-gold"><i data-lucide="instagram" class="w-8 h-8"></i></a>
+                <a href="#" class="text-white/50 hover:text-gold"><i data-lucide="facebook" class="w-8 h-8"></i></a>
+                <a href="tel:07701931916" class="text-white/50 hover:text-gold"><i data-lucide="phone" class="w-8 h-8"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- NAVIGATION -->
+        <nav class="fixed w-full z-50 top-0 bg-black/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleMenu()" class="text-white hover:text-gold transition-colors">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+                <a href="#home" class="text-xl md:text-2xl cinzel font-bold tracking-[0.1em] text-white">
+                    MERZE <span class="gold-gradient">PERFUME</span>
+                </a>
+            </div>
+            
+            <select onchange="changeLanguage(this.value)" class="bg-transparent border border-white/20 text-white rounded-full px-4 py-1 text-xs outline-none focus:border-[#C5A021]">
+                <option value="ku" class="bg-black">کوردی</option>
+                <option value="ar" class="bg-black">عربي</option>
+                <option value="en" class="bg-black">English</option>
+            </select>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="h-screen flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-black">
+                <img src="https://images.unsplash.com/photo-1583445013765-d1c20e4a5b52?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-40">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/60"></div>
+            </div>
+            <div class="relative z-10 text-center px-4 max-w-4xl">
+                <span class="text-[#C5A021] tracking-[0.5em] text-sm mb-6 block uppercase animate-bounce" data-i18n="since">Luxury Fragrance House</span>
+                <h1 class="text-6xl md:text-8xl cinzel font-bold mb-8 leading-tight">
+                    <span data-i18n="hero-main">هەناسەیەک لە</span> <br><span class="gold-gradient italic" data-i18n="hero-gold">لوکس و جوانی</span>
+                </h1>
+                <a href="#shop" class="inline-block bg-gold hover:bg-gold-light text-black px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm transition-all shadow-lg shadow-gold/20" data-i18n="shop-now">بینینی کۆلێکشن</a>
+            </div>
+        </section>
+
+        <!-- SHOP SECTION -->
+        <section id="shop" class="py-24 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl cinzel mb-8" data-i18n="shop-title">کۆلێکشنی مێرزە</h2>
+                    
+                    <!-- Filters -->
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="filterPerfumes('all')" class="filter-btn active px-6 py-2 rounded-full border border-white/10 text-xs tracking-widest uppercase transition-all" data-filter="all">هەمووی</button>
+                        <button onclick="filterPerfumes('پیاوان')" class="filter-btn px-6 py-2 rounded-full border border-white/10 text-xs tracking-widest uppercase transition-all" data-filter="پیاوان">پیاوان</button>
+                        <button onclick="filterPerfumes('خانمان')" class="filter-btn px-6 py-2 rounded-full border border-white/10 text-xs tracking-widest uppercase transition-all" data-filter="خانمان">خانمان</button>
+                        <button onclick="filterPerfumes('دووڕەگەز')" class="filter-btn px-6 py-2 rounded-full border border-white/10 text-xs tracking-widest uppercase transition-all" data-filter="دووڕەگەز">دووڕەگەز</button>
+                    </div>
+                </div>
+
+                <!-- Grid -->
+                <div id="products-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Data Injected Here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 border-t border-white/5 bg-black/50 backdrop-blur-sm text-center">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-3xl cinzel gold-gradient mb-6 tracking-widest">MERZE PERFUME</h2>
+                <p class="text-white/40 mb-10 leading-relaxed" data-i18n="footer-desc">ئێمە لێرەین بۆ ئەوەی باشترین و لوکسترین بۆنەکانت پێشکەش بکەین بە کوالیتییەکی بەرز و بێوێنە.</p>
+                <div class="flex flex-col md:flex-row justify-center gap-8 mb-12 text-white/60 text-sm">
+                    <div class="flex items-center justify-center gap-2"><i data-lucide="phone" class="text-gold"></i> 0770 193 1916</div>
+                    <div class="flex items-center justify-center gap-2"><i data-lucide="map-pin" class="text-gold"></i> Kurdistan, Sulaymaniyah</div>
+                </div>
+                <div class="text-[10px] text-white/20 tracking-[0.3em] uppercase">© 2023 Merze. All Rights Reserved.</div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfocxb-9Xz_U_dRow6f6dWyxXYM8QkVhI",
+            authDomain: "merze-2b8ba.firebaseapp.com",
+            projectId: "merze-2b8ba",
+            storageBucket: "merze-2b8ba.firebasestorage.app",
+            messagingSenderId: "529365448269",
+            appId: "1:529365448269:web:8b441183b055850effce04"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = 'merze-production-v1';
+
+        let allPerfumes = [];
+        let currentFilter = 'all';
+
+        const i18n = {
+            ku: { 
+                "nav-home": "سەرەتا", "nav-shop": "بۆنەکان", "nav-about": "دەربارە",
+                "since": "لوکسترین بۆنی جیهانی", "hero-main": "هەناسەیەک لە", "hero-gold": "لوکس و جوانی",
+                "shop-now": "بینینی کۆلێکشن", "shop-title": "بۆنە هەڵبژێردراوەکان", "order": "داواکردن",
+                "footer-desc": "ئێمە لێرەین بۆ ئەوەی باشترین و لوکسترین بۆنەکانت پێشکەش بکەین بە کوالیتییەکی بەرز و بێوێنە."
+            },
+            ar: { 
+                "nav-home": "الرئيسية", "nav-shop": "العطور", "nav-about": "من نحن",
+                "since": "أفخم العطور العالمية", "hero-main": "نسمة من", "hero-gold": "الفخامة والجمال",
+                "shop-now": "تصفح المجموعة", "shop-title": "عطور مختارة", "order": "اطلب الآن",
+                "footer-desc": "نحن هنا لنقدم لك أفضل وأفخم العطور بجودة عالية لا مثيل لها."
+            },
+            en: { 
+                "nav-home": "Home", "nav-shop": "Collection", "nav-about": "About",
+                "since": "WORLD'S LUXURY SCENTS", "hero-main": "A Breath of", "hero-gold": "Luxury & Beauty",
+                "shop-now": "View Collection", "shop-title": "Selected Fragrances", "order": "Order Now",
+                "footer-desc": "We are here to provide you with the best and most luxurious perfumes with unparalleled high quality."
+            }
+        };
+
+        window.toggleMenu = () => document.getElementById('mobile-menu').classList.toggle('active');
+
+        window.changeLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'en' ? 'ltr' : 'rtl');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.innerText = i18n[lang][key];
+            });
+            renderPerfumes();
+        };
+
+        window.filterPerfumes = (cat) => {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+            renderPerfumes();
+        };
+
+        const renderPerfumes = () => {
+            const list = document.getElementById('products-list');
+            const lang = document.documentElement.lang || 'ku';
+            
+            const filtered = currentFilter === 'all' 
+                ? allPerfumes 
+                : allPerfumes.filter(p => p.gender === currentFilter);
+
+            list.innerHTML = filtered.map(p => `
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group h-full">
+                    <!-- Image Area -->
+                    <div class="relative aspect-[4/5] overflow-hidden">
+                        <img src="${p.imageUrl}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" onerror="this.src='https://via.placeholder.com/400x500?text=Merze+Perfume'">
+                        <div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md border border-white/10 px-4 py-1 rounded-full text-[10px] tracking-widest uppercase text-gold">
+                            ${p.gender || 'پیاوان'}
+                        </div>
+                        ${p.size ? `<div class="absolute bottom-4 left-4 text-[10px] text-white/50 bg-black/40 px-2 py-1 rounded backdrop-blur-sm">${p.size}</div>` : ''}
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="p-8 flex flex-col flex-1">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl cinzel font-bold text-white group-hover:text-gold transition-colors">${p.name}</h3>
+                            <span class="text-xl font-bold gold-gradient">$${p.price}</span>
+                        </div>
+                        
+                        <p class="text-white/50 text-sm leading-relaxed mb-6 line-clamp-3 italic">
+                            "${p.description || 'بۆنێکی بێوێنە و تایبەت بۆ کەسانی بە سەلیقە.'}"
+                        </p>
+
+                        <div class="mt-auto space-y-4">
+                            ${p.videoUrl ? `
+                                <div class="video-container mb-4 overflow-hidden rounded-xl border border-white/5">
+                                    ${getEmbedUrl(p.videoUrl)}
+                                </div>
+                            ` : ''}
+                            
+                            <a href="https://wa.me/9647701931916?text=سڵاو، دەمەوێت ئەم بۆنە داوا بکەم: ${p.name}" 
+                               target="_blank" 
+                               class="block w-full text-center py-3 bg-white/5 hover:bg-gold hover:text-black border border-white/10 rounded-xl transition-all duration-300 font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> ${i18n[lang].order}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        };
+
+        // Helper to convert YouTube link to Embed
+        function getEmbedUrl(url) {
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+                const match = url.match(regExp);
+                const id = (match && match[2].length == 11) ? match[2] : null;
+                if(id) return `<iframe src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+            }
+            return `<a href="${url}" target="_blank" class="text-[10px] text-gold underline block p-2">کلیک بکە بۆ بینینی ڤیدیۆ</a>`;
+        }
+
+        const init = async () => {
+            try {
+                await signInAnonymously(auth);
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'perfumes'), (snap) => {
+                    allPerfumes = snap.docs.map(doc => doc.data());
+                    renderPerfumes();
+                    const loader = document.getElementById('loading-overlay');
+                    if(loader) {
+                        loader.style.opacity = '0';
+                        setTimeout(() => loader.remove(), 500);
+                    }
+                });
+            } catch (e) { console.error(e); }
+        };
+
+        init();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
